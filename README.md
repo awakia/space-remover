@@ -1,5 +1,7 @@
 # space-remover
 
+[![Build](https://github.com/awakia/space-remover/actions/workflows/build.yml/badge.svg)](https://github.com/awakia/space-remover/actions/workflows/build.yml)
+
 TUI から貼り付けたテキストの **行末空白** と **共通する先頭インデント** を取り除くデスクトップ／Web アプリ。
 
 - 入力欄に貼り付けると、整形結果が下に表示されます
@@ -71,6 +73,13 @@ npm run tauri:build  # macOS は .dmg、Windows は .msi/.exe を生成
 - **macOS Gatekeeper**: 受け取った人は初回のみ Finder で `.app` を **右クリック → 開く** を実行する必要があります
 - **Windows SmartScreen**: 「詳細情報」→「実行」で起動できます
 - 対外配布時は Apple Developer Program での公証 (`notarytool`) と、Windows のコードサイニング証明書を準備してください
+
+## CI ビルド済みバイナリ
+
+`main` への push、PR、手動トリガーで GitHub Actions が macOS (Universal) と Windows (x64) のバイナリをビルドします。
+
+- **任意のビルドから取得**: [Actions タブ](https://github.com/awakia/space-remover/actions/workflows/build.yml) で対象の run を開き、ページ末尾の **Artifacts** セクションから zip をダウンロード（`space-remover-macos-universal` / `space-remover-windows-x64`）。保持期間 14 日。
+- **タグから Release を作る**: `git tag v0.1.0 && git push origin v0.1.0` を打つと、CI が完了後にドラフト Release を作成しバイナリを添付します。GitHub の Releases 画面で内容確認 → publish。
 
 ## テスト
 
